@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+  <mapper namespace="BoardMapper">
+  	
+  	<insert id="insert" parameterType="domain.Board">
+		insert into board(title, writer, contents, imagefile) 
+			values(#{title}, #{writer}, #{contents}, #{imagefile})
+	</insert>
+	
+	<select id="getList" resultType="domain.Board">
+		select * from board 
+		<include refid="search"></include>
+		order by bno desc limit #{pageIndex}, #{qty} 
+	</select>
+	
+	<select id="getTotalCount" resultType="int">
+    	select count(bno) from board
+    	<include refid="search"></include>
+	</select>
+	
+	<sql id="search">
+    <where>
+        <!-- mylist용 조건 -->
+        <if test="writer != null and writer != ''">
+            writer = #{writer}
+        </if>
+
+        <!-- 검색 조건 -->
+        <if test="type != null and keyword != null and keyword != ''">
+            <if test="writer != null and writer != ''">
+                and
+            </if>
+            (
+            <foreach collection="typeToArray" item="type" separator="or">
+                <choose>
+                    <when test="type.equals('t'.toString())">
+                        title like concat('%', #{keyword}, '%')
+                    </when>
+                    <when test="type.equals('w'.toString())">
+                        writer like concat('%', #{keyword}, '%')
+                    </when>
+                    <when test="type.equals('c'.toString())">
+                        contents like concat('%', #{keyword}, '%')
+                    </when>
+                </choose>
+            </foreach>
+            )
+        </if>
+    </where>
+	</sql>
+
+	<select id="getDetail" resultType="domain.Board">
+		select * from board where bno = #{bno}
+	</select>
+	
+	<update id="update" >
+		update board set title = #{title}, contents = #{contents}, moddate = now(), imagefile = #{imagefile}
+			where bno = #{bno}
+	</update>
+	
+	<delete id="delete" >
+		delete from board where bno = #{bno}
+	</delete>
+  </mapper>

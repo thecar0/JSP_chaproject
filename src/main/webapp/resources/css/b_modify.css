@@ -1,0 +1,159 @@
+@charset "UTF-8";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Pretendard", "Apple SD Gothic Neo", Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(145deg, #0f0f12, #1a1a1f);
+    padding: 40px;
+    color: #222;
+}
+
+/* h1 타이틀 스타일 (게시글 수정) */
+h1 {
+    max-width: 700px;
+    margin: 0 auto 20px auto;
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* 폼 컨테이너를 detail-wrap처럼 카드 형태로 가공 */
+form {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    display: flex;
+    flex-direction: column; /* 세로 정렬 구조 */
+}
+
+/* 모든 라벨 스타일링 */
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+    margin-top: 16px;
+}
+
+/* 첫 번째 라벨의 상단 여백 제거 */
+label:first-of-type {
+    margin-top: 0;
+}
+
+/* 입력창 (input, textarea) 스타일링 */
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333;
+    transition: border-color 0.2s ease;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: #333;
+}
+
+/* 읽기 전용(readonly) 인풋 스타일 */
+input[readonly] {
+    background: #f5f5f5;
+    color: #777;
+    cursor: not-allowed;
+}
+
+/* 작성일, 수정일 text (span) 스타일 */
+span {
+    display: block;
+    padding: 10px 12px;
+    background: #fdfdfd;
+    border: 1px dashed #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #666;
+}
+
+/* 기존 업로드된 이미지 스타일 */
+form img {
+    width: 200px;
+    height: auto;
+    max-width: 100%;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: block;
+    border: 1px solid #eee;
+}
+
+/* 본문 입력창 최소 높이 설정 */
+textarea {
+    resize: vertical;
+    min-height: 200px;
+    line-height: 1.6;
+}
+
+/* 파일 첨부 영역 디자인 */
+form {
+    color: #555;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input[type="file"] {
+    margin-top: 8px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+/* 버튼 배치 (수정, 취소 버튼 가로 배치 정렬) */
+button {
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-block;
+}
+
+/* submit (수정 완료) 버튼 */
+button[type="submit"] {
+    background: #333;
+    color: #fff;
+    margin-bottom: 8px; /* 버튼 간 격리 */
+    width: 100%;
+}
+
+button[type="submit"]:hover {
+    background: #555;
+}
+
+/* a 태그 속 취소 버튼 스타일링 */
+form a {
+    text-decoration: none;
+    display: block;
+    width: 100%;
+}
+
+button[type="button"] {
+    background: transparent;
+    color: #333;
+    border: 1px solid #ccc;
+    width: 100%;
+}
+
+button[type="button"]:hover {
+    background: #f1f1f1;
+}

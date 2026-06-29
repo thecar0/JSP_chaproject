@@ -1,0 +1,156 @@
+@charset "UTF-8";
+
+/* 기존 디테일/수정 CSS의 글로벌 리셋 스타일 유지 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Pretendard", "Apple SD Gothic Neo", Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(145deg, #0f0f12, #1a1a1f);
+    padding: 40px;
+    color: #222;
+}
+
+/* h1 타이틀 스타일 (글쓰기) */
+h1 {
+    max-width: 700px;
+    margin: 0 auto 20px auto;
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* 폼 컨테이너를 카드 형태로 가공 */
+form {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    display: flex;
+    flex-direction: column; /* 요소를 세로로 흐르게 설정 */
+}
+
+/* 모든 라벨 스타일링 */
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+    margin-top: 16px;
+}
+
+/* 첫 번째 라벨의 상단 여백 제거 */
+label:first-of-type {
+    margin-top: 0;
+}
+
+/* 입력창 (input, textarea) 공통 스타일링 */
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333;
+    transition: border-color 0.2s ease;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: #333; /* 포커스 시 어두운 톤으로 강조 */
+}
+
+/* placeholder 글자 색상 은은하게 처리 */
+input::placeholder,
+textarea::placeholder {
+    color: #bbb;
+}
+
+/* 작성자(readonly) 인풋 스타일 */
+input[readonly] {
+    background: #f5f5f5;
+    color: #777;
+    cursor: not-allowed;
+}
+
+/* 본문 입력창 최소 높이 설정 */
+textarea {
+    resize: vertical;
+    min-height: 250px;
+    line-height: 1.6;
+}
+
+/* 파일 첨부 영역 글씨 및 간격 설정 */
+form {
+    color: #555;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input[type="file"] {
+    margin-top: 8px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+/* 버튼 공통 디자인 */
+button {
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 8px; /* 버튼 사이 간격 격리 */
+}
+
+/* 등록(submit) 버튼 */
+button[type="submit"] {
+    background: #333;
+    color: #fff;
+    margin-top: 10px; /* 파일 첨부 영역과의 간격 */
+}
+
+button[type="submit"]:hover {
+    background: #555;
+}
+
+/* 초기화(reset) 버튼 */
+button[type="reset"] {
+    background: transparent;
+    color: #c0392b; /* detail.css의 danger 색상 계열 반영 */
+    border: 1px solid #eabcb6;
+}
+
+button[type="reset"]:hover {
+    background: #fdf2f2;
+}
+
+/* HOME으로 이동하는 a 태그와 버튼 스타일 */
+form a {
+    text-decoration: none;
+    display: block;
+    width: 100%;
+}
+
+button[type="button"] {
+    background: transparent;
+    color: #333;
+    border: 1px solid #ccc;
+    margin-bottom: 0; /* 마지막 버튼이므로 하단 여백 제거 */
+}
+
+button[type="button"]:hover {
+    background: #f1f1f1;
+}
